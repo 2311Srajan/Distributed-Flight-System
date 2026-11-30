@@ -38,4 +38,4 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x gradlew
       - name: Build with Gradle
-        run: ./gradlew build -x test
+        run: ./gradlew build   # runs the JUnit tests too, incl. the 50-thread double-booking test
