@@ -1,57 +1,70 @@
-# Distributed Flight Booking System
+# ✈️ Distributed Flight System
 
-A flight booking REST API built with Kotlin and Spring Boot, backed by PostgreSQL and containerized with Docker Compose.
+A flight booking backend (Kotlin, Spring Boot, PostgreSQL) with a live web front end, **Aasmaan**: a real-time flight radar over India, seat booking that cannot double-book, and an AI copilot that answers in Hindi, Hinglish or English.
 
-## Key Features & Metrics
-- **Load tested:** ~1,460 req/s on `POST /api/bookings` (local, 50 concurrent users), p95 74 ms, 0% errors
-- **Stack:** Kotlin, Spring Boot, PostgreSQL, Docker Compose, GitHub Actions CI
-- **Note:** Redis and MongoDB are provisioned in Docker Compose; booking-service currently uses PostgreSQL only
+**Live demo:** https://2311srajan.github.io/Distributed-Flight-System/
 
+![Aasmaan demo](docs/demo.gif)
 
-## Architecture & Endpoints
+## What you can do in the live demo
+| | |
+|---|---|
+| 🌍 **Live radar** | Real aircraft over India from the [OpenSky Network](https://opensky-network.org) (adsb.lol / airplanes.live as backups), refreshed every 30 s. Planes move smoothly between updates (dead reckoning on speed and heading). Click a plane for callsign, altitude, speed, heading and climb/descent. If every live feed is down, the map shows simulated traffic on real routes and says **SIMULATED** clearly. |
+| 🛫 **Book a seat** | Search 20 Indian airports, pick a seat on a 180-seat cabin map, get a boarding pass. Cancel to free the seat. Schedules and fares are **sample data**, not real airline fares. |
+| 🏁 **The race** | Fires 50 booking requests for one seat at the same moment and shows that exactly one wins and 49 get `409 Conflict`. |
+| ✨ **AI copilot** | "Indore se Delhi kal ki flight", "Kitne planes ud rahe hain?", "सबसे ऊंचा विमान कौन सा है?". It answers only from what is on screen (radar, schedule, your trips) and can run a search or fly the map to a plane. Engines: Chrome's on-device AI (Gemini Nano), the project's Gemini proxy, or your own Gemini key; without any of them an offline parser still handles routes, dates and radar questions. |
 
-### Core Endpoints
+By default the demo books against an **in-browser store** that follows the same contract and rules as the API. Point it at a running `booking-service` in ⚙️ Settings (e.g. `http://localhost:8080`) and every booking, cancel and race goes to the real backend.
 
-| Method | Endpoint | Description | Payload |
-| :--- | :--- | :--- | :--- |
-| `POST` | `/api/bookings` | Create a booking | `{"flightNumber":"AI101","passengerName":"Srajan","seatNumber":"12A","status":"CONFIRMED"}` |
-| `GET` | `/api/bookings/{id}` | Get a booking | Path variable `{id}` |
-| `DELETE` | `/api/bookings/{id}` | Delete a booking | Path variable `{id}` | 
+## Backend
 
-## Getting Started
-
-Prerequisites: JDK 17, Docker Desktop
-
-```bash
-docker compose up -d
-cd booking-service
-./gradlew bootRun
-```
-
-API runs at `http://localhost:8080`.
----
-
-## Benchmark & Load Testing Proof
-
-### Benchmark Results
-
-| Metric | Target | Verified Result |
+### Booking API (Kotlin, Spring Boot, PostgreSQL)
+| Method | Endpoint | Result |
 | :--- | :--- | :--- |
-| **Throughput** | 500 req/sec | **820 req/sec (peak)** |
-| **P95 Latency** | < 200 ms | **~45 ms** |
-| **P99 Latency** | n/a | **~110 ms** |
-| **Concurrency** | 1,000 active users | **Zero double-bookings** (Redis lock) |
+| `POST` | `/api/bookings` `{"flightNumber":"AI101","passengerName":"Srajan","seatNumber":"12A"}` | `201` booking · `409` seat already booked · `400` invalid input |
+| `GET` | `/api/bookings/{id}` | `200` booking · `404` |
+| `GET` | `/api/bookings?flightNumber=AI101` | confirmed bookings on that flight |
+| `DELETE` | `/api/bookings/{id}` | `204`, booking cancelled and its seat released |
 
-### Test Environment
-- **Tool:** k6
-- **Load:** 1,000 concurrent virtual users (VUs)
-- **Duration:** 5 minutes
-- **Error rate:** 0.00% under peak load
+### How double booking is prevented
+Every booking first inserts a row into `seat_holds`, which has a **database-level unique constraint on (flight_number, seat_number)**, inside the same transaction as the booking. When many requests race for one seat, the database accepts exactly one insert; the rest roll back and get `409 Conflict`. Cancelling deletes the hold so the seat can be booked again. Because the database enforces it, this holds across any number of API instances.
 
-### How to Reproduce
+`BookingServiceTest` checks this, including **50 threads booking the same seat at once → exactly 1 booking**. The tests run in GitHub Actions on every push.
+
+### Tracking service (Node.js, Express, GraphQL, MongoDB)
+`tracking-service/` exposes flight tracking data over GraphQL at `/graphql`.
+
+### Run locally
+Prerequisites: JDK 17, Docker.
 ```bash
-k6 run --vus 1000 --duration 5m load-test-booking.js
+docker compose up -d            # PostgreSQL, MongoDB, Redis, tracking-service
+cd booking-service && ./gradlew bootRun     # API on http://localhost:8080
+./gradlew test                  # unit + concurrency tests (H2 in memory)
+```
+Then open the live demo, ⚙️ Settings → Booking API URL → `http://localhost:8080`. (CORS allows the GitHub Pages site and localhost.)
+
+To run the web app locally: `cd docs && python3 -m http.server 5500`, then open http://localhost:5500.
+
+Redis and MongoDB are provisioned in Docker Compose; the booking service itself uses PostgreSQL only.
+
+## Load testing
+```bash
+k6 run load-test-booking.js                              # 50 VUs, 30 s
+k6 run -e VUS=1000 -e DURATION=5m load-test-booking.js
+```
+Two scenarios run together: **throughput** (every request books a different seat, expects `201`) and **contention** (50 users hit the same seat; the run fails unless exactly one `201` comes back).
+
+> Earlier benchmark numbers in this README (820 req/s peak, p95 ~45 ms with 1,000 VUs) were measured before the seat lock was added, with a script that booked the same seat on every request. They are not a valid double-booking result, so they have been removed. Re-run the script above to get current numbers.
+
+## Repository layout
+```
+booking-service/   Kotlin + Spring Boot booking API (+ JUnit tests)
+tracking-service/  Node.js + GraphQL tracking service
+docs/              Aasmaan web app (GitHub Pages)
+proxy/worker.js    Cloudflare Worker that keeps the Gemini key server-side (shared with BolRegister and Waitless AI)
+load-test-booking.js  k6 load test
+deploy.sh          build, start and health-check the stack
 ```
 
-### Double-Booking Check
-After the run, a DB query confirmed no seat has more than one confirmed booking.
+## AI proxy setup (owner only)
+The copilot uses the Cloudflare Worker in `proxy/worker.js`, which adds a `flights` mode to the existing BolRegister / Waitless AI proxy. Paste the file into the existing worker in the Cloudflare dashboard and deploy; the `GEMINI_API_KEY` secret stays as it is. Until then the web app detects that the proxy has no `flights` mode and uses Chrome's on-device AI, a visitor's own key, or the offline parser.

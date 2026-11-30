@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aasmaan ✈️ Live flight radar and seat booking</title>
+<meta name="description" content="Live aircraft over India on a radar map, seat booking that cannot double-book, and an AI copilot. Front end of the Distributed Flight System project.">
+<meta name="theme-color" content="#0D1B3D">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✈️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a class="skip" href="#radar">Skip to the radar</a>
+
+<header class="top">
+  <a class="brand" href="#top" aria-label="Aasmaan home"><span class="brand-mark" aria-hidden="true">✈️</span>Aasmaan</a>
+  <nav aria-label="Sections">
+    <a href="#radar">Live radar</a>
+    <a href="#book">Book a seat</a>
+    <a href="#trips">My trips <span class="count" id="tripCount" hidden></span></a>
+    <a href="#engine">How it works</a>
+  </nav>
+  <button class="btn ghost small" id="openSettings" type="button" aria-haspopup="dialog">⚙️ Settings</button>
+</header>
+
+<main id="top">
+  <!-- HERO: the departure board -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <svg class="sky" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#081230"/><stop offset=".65" stop-color="#1B2D63"/><stop offset="1" stop-color="#3B3F7A"/>
+        </linearGradient>
+        <radialGradient id="glow" cx=".82" cy=".95" r=".6"><stop offset="0" stop-color="#FFB547" stop-opacity=".45"/><stop offset="1" stop-color="#FFB547" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="1200" height="520" fill="url(#dusk)"/>
+      <rect width="1200" height="520" fill="url(#glow)"/>
+      <g class="stars" fill="#EAF0FF"></g>
+      <path id="flightArc" d="M 640 600 C 860 470, 1000 300, 1300 60" fill="none" stroke="#7CDBFF" stroke-opacity=".55" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round"/>
+      <g class="plane-on-arc">
+        <animateMotion dur="16s" repeatCount="indefinite" rotate="auto" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#flightArc"/></animateMotion>
+        <g transform="scale(1.6) translate(-22,-14)">
+          <path d="M2 14 L16 12 L26 0 L31 0 L25 12 L38 11 L42 6 L45 6 L43 14 L45 22 L42 22 L38 17 L25 16 L31 28 L26 28 L16 16 L2 14 Z" fill="#EAF0FF"/>
+        </g>
+      </g>
+      <g class="runway" fill="#FFB547">
+        <circle cx="700" cy="508" r="3"/><circle cx="780" cy="508" r="3"/><circle cx="860" cy="508" r="3"/><circle cx="940" cy="508" r="3"/><circle cx="1020" cy="508" r="3"/><circle cx="1100" cy="508" r="3"/>
+      </g>
+    </svg>
+    <div class="hero-inner">
+      <h1 id="heroTitle">Watch India's sky live.<br>Book a seat nobody else can take.</h1>
+      <p class="lede">Real aircraft positions over India, refreshed every 30 seconds. Seat booking where two people racing for the same seat can never both win. An AI copilot that answers in Hindi or English.</p>
+      <div class="board" role="img" aria-label="Departure board" id="board"></div>
+      <div class="hero-cta">
+        <a class="btn primary" href="#radar">🌍 Open live radar</a>
+        <a class="btn ghost" href="#book">🛫 Book a seat</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- RADAR -->
+  <section class="panel" id="radar" aria-labelledby="radarTitle">
+    <div class="panel-head">
+      <div>
+        <h2 id="radarTitle">Live radar</h2>
+        <p class="sub" id="radarStatus" aria-live="polite">Connecting to the radar…</p>
+      </div>
+      <div class="radar-tools">
+        <label class="search"><span class="sr">Find a flight by callsign</span><input id="planeFilter" type="search" placeholder="Find callsign, e.g. AIC" autocomplete="off"></label>
+        <button class="btn ghost small" id="refreshRadar" type="button">🔄 Refresh</button>
+      </div>
+    </div>
+    <div class="radar-wrap">
+      <div id="map" aria-label="Map of aircraft over India"></div>
+      <aside class="plane-list" aria-label="Aircraft in view">
+        <div class="pl-head"><b id="planeCount">0</b> aircraft in view</div>
+        <ol id="planeList"></ol>
+      </aside>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section class="panel" id="book" aria-labelledby="bookTitle">
+    <div class="panel-head">
+      <div>
+        <h2 id="bookTitle">Book a seat</h2>
+        <p class="sub" id="apiStatus">Bookings run on the in-browser demo store.</p>
+      </div>
+    </div>
+    <form id="searchForm" class="search-form" autocomplete="off">
+      <label>From<select id="from" required></select></label>
+      <button type="button" class="swap" id="swap" aria-label="Swap from and to">⇄</button>
+      <label>To<select id="to" required></select></label>
+      <label>Date<input id="date" type="date" required></label>
+      <button class="btn primary" type="submit">Search flights</button>
+    </form>
+    <p class="note">Schedules and fares are sample data generated for the demo, not real airline fares.</p>
+    <div id="results" class="results" aria-live="polite"></div>
+    <div id="seatStage" class="seat-stage" hidden></div>
+  </section>
+
+  <!-- TRIPS -->
+  <section class="panel" id="trips" aria-labelledby="tripsTitle">
+    <div class="panel-head"><div><h2 id="tripsTitle">My trips</h2><p class="sub">Boarding passes for seats you booked. Cancelling frees the seat for others.</p></div></div>
+    <div id="tripList" class="trip-list"></div>
+  </section>
+
+  <!-- ENGINE -->
+  <section class="panel engine" id="engine" aria-labelledby="engineTitle">
+    <div class="panel-head"><div><h2 id="engineTitle">How it works</h2><p class="sub">The web app is the front of a Kotlin + Spring Boot booking API.</p></div></div>
+    <div class="engine-grid">
+      <div class="flow" aria-label="Request flow">
+        <div class="node">Browser<small>this page</small></div><span class="wire" aria-hidden="true"></span>
+        <div class="node">Booking API<small>Kotlin, Spring Boot</small></div><span class="wire" aria-hidden="true"></span>
+        <div class="node accent">seat_holds<small>unique (flight, seat)</small></div><span class="wire" aria-hidden="true"></span>
+        <div class="node">PostgreSQL<small>Docker Compose</small></div>
+      </div>
+      <div class="explain">
+        <h3>Why a seat can't be sold twice</h3>
+        <p>Every booking first inserts a row into <code>seat_holds</code>, which has a database-level unique constraint on flight and seat. When fifty requests race for seat 1A, the database accepts exactly one insert. The other forty-nine get <code>409 Conflict</code>. Cancelling deletes the hold, so the seat opens up again.</p>
+        <p>This is covered by a JUnit test that fires 50 threads at one seat and expects exactly one booking. It runs in GitHub Actions on every push.</p>
+        <div class="race">
+          <button class="btn primary" id="raceBtn" type="button">🏁 Run the race: 50 bookings, 1 seat</button>
+          <div id="raceOut" class="race-out" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Aasmaan is the web front end of <a href="https://github.com/2311Srajan/Distributed-Flight-System">Distributed Flight System</a> by Srajan Mishra.</p>
+  <p class="muted">Live aircraft data: <a href="https://opensky-network.org">OpenSky Network</a>, with adsb.lol as backup. Map © OpenStreetMap contributors © CARTO.</p>
+</footer>
+
+<!-- AI COPILOT -->
+<button class="ai-fab" id="aiFab" type="button" aria-expanded="false" aria-controls="aiPanel">✨ Ask Aasmaan AI</button>
+<section class="ai-panel" id="aiPanel" role="dialog" aria-label="Aasmaan AI copilot" hidden>
+  <header><b>✨ Aasmaan AI</b><span class="engine-tag" id="aiEngine">checking…</span><button class="x" id="aiClose" type="button" aria-label="Close copilot">✕</button></header>
+  <div class="ai-log" id="aiLog" aria-live="polite">
+    <div class="msg bot">Namaste! Ask me about the planes on the radar or tell me where you want to fly.<br><span class="muted">e.g. "Indore se Mumbai kal ki flight", "How many planes are over India?", "Show AIC101"</span></div>
+  </div>
+  <div class="chips" id="aiChips">
+    <button type="button">Kitne planes ud rahe hain?</button>
+    <button type="button">Delhi to Bengaluru tomorrow</button>
+    <button type="button">सबसे ऊंचा विमान कौन सा है?</button>
+  </div>
+  <form id="aiForm" class="ai-form"><label class="sr" for="aiInput">Your question</label><input id="aiInput" placeholder="Ask in Hindi, Hinglish or English" autocomplete="off"><button class="btn primary small" type="submit">Ask</button></form>
+</section>
+
+<!-- SETTINGS -->
+<dialog id="settings" aria-labelledby="setTitle">
+  <form method="dialog" class="set-form" id="setForm">
+    <h2 id="setTitle">Settings</h2>
+    <label>Booking API URL <small>Leave empty to use the in-browser demo store. For a local backend: http://localhost:8080</small>
+      <input id="apiBase" type="url" placeholder="http://localhost:8080"></label>
+    <label>Your Gemini API key (optional) <small>Kept only in this browser. Used only if Chrome's on-device AI and the project proxy are unavailable.</small>
+      <input id="geminiKey" type="password" autocomplete="off" placeholder="AIza…"></label>
+    <div class="set-actions"><button class="btn ghost" value="cancel" type="submit" formnovalidate>Close</button><button class="btn primary" value="save" type="submit" id="saveSettings">Save</button></div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/radar.js"></script>
+<script src="js/booking.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
