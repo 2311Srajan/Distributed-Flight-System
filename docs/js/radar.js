@@ -15,14 +15,21 @@
   function withTimeout(p, ms) { return Promise.race([p, new Promise(function (_, j) { setTimeout(function () { j(new Error('timeout')); }, ms); })]); }
   function getJSON(url) { return withTimeout(fetch(url, { cache: 'no-store' }), 12000).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }); }
 
-  function fromOpenSky() {
-    var q = Object.keys(BBOX).map(function (k) { return k + '=' + BBOX[k]; }).join('&');
-    return getJSON('https://opensky-network.org/api/states/all?' + q).then(function (j) {
-      var t = j.time || Date.now() / 1000;
+  function parseOpenSky(j) {
+    var t = j.time || Date.now() / 1000;
       return (j.states || []).filter(function (s) { return s[5] != null && s[6] != null; }).map(function (s) {
         return { id: s[0], cs: (s[1] || '').trim() || s[0].toUpperCase(), country: s[2], lon: s[5], lat: s[6], alt: s[7] != null ? s[7] : s[13], ground: s[8], spd: s[9] != null ? s[9] * 3.6 : null, hdg: s[10] || 0, vr: s[11], t: s[3] || t, type: '' };
       });
-    });
+  }
+  // OpenSky blocks direct browser calls from other sites (CORS), so the project's Cloudflare Worker relays it.
+  function fromProxy() {
+    var base = ((root.AASMAAN_CONFIG || {}).aiProxyUrl || '').replace(/\/+$/, '');
+    if (!base) return Promise.reject(new Error('no proxy'));
+    return getJSON(base + '/radar').then(parseOpenSky);
+  }
+  function fromOpenSky() {
+    var q = Object.keys(BBOX).map(function (k) { return k + '=' + BBOX[k]; }).join('&');
+    return getJSON('https://opensky-network.org/api/states/all?' + q).then(parseOpenSky);
   }
   function fromAdsb(host) {
     var c = map ? map.getCenter() : { lat: 22.5, lng: 79 };
@@ -52,6 +59,7 @@
     }));
   }
   var SOURCES = [
+    { name: 'OpenSky Network', live: true, fn: fromProxy },
     { name: 'OpenSky Network', live: true, fn: fromOpenSky },
     { name: 'adsb.lol', live: true, fn: function () { return fromAdsb('api.adsb.lol'); } },
     { name: 'airplanes.live', live: true, fn: function () { return fromAdsb('api.airplanes.live'); } },
@@ -142,9 +150,11 @@
 
   function init() {
     map = L.map('map', { zoomControl: true, worldCopyJump: true, preferCanvas: false }).setView([22.5, 79], 5);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-      subdomains: 'abcd', maxZoom: 12, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/attributions">CARTO</a>'
+    // Esri dark gray canvas (no API key needed) + its label layer
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 12, attribution: 'Tiles © <a href="https://www.esri.com">Esri</a>, HERE, Garmin, © OpenStreetMap contributors'
     }).addTo(map);
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', { maxZoom: 12 }).addTo(map);
     layer = L.layerGroup().addTo(map);
     root.Data.AIRPORTS.forEach(function (a) {
       L.circleMarker([a.lat, a.lon], { radius: 3, color: '#FFB547', weight: 1, fillOpacity: .9 }).bindTooltip(a.code + ' · ' + a.city, { direction: 'top' }).addTo(map);

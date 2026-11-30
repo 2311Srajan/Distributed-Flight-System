@@ -44,18 +44,36 @@ function json(obj, status, headers) {
   return new Response(JSON.stringify(obj), { status, headers: { ...headers, 'Content-Type': 'application/json' } });
 }
 
+
+// GET /radar : live aircraft over India for the Aasmaan web app. OpenSky does not allow browser
+// requests from other sites (CORS), so the worker fetches it server-side and caches it for 20 s.
+async function radar(cors, ctx) {
+  const url = 'https://opensky-network.org/api/states/all?lamin=5&lomin=66&lamax=37&lomax=98';
+  const cache = caches.default;
+  const key = new Request('https://aasmaan.cache/radar');
+  let res = await cache.match(key);
+  if (!res) {
+    const r = await fetch(url, { headers: { 'User-Agent': 'Aasmaan-demo (github.com/2311Srajan/Distributed-Flight-System)' } });
+    if (!r.ok) return json({ error: 'opensky ' + r.status }, 502, cors);
+    res = new Response(await r.text(), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'max-age=20' } });
+    ctx && ctx.waitUntil ? ctx.waitUntil(cache.put(key, res.clone())) : await cache.put(key, res.clone());
+  }
+  return new Response(res.body, { status: 200, headers: { ...cors, 'Content-Type': 'application/json' } });
+}
+
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const origin = req.headers.get('Origin') || '';
     const allowed = ALLOWED_ORIGINS.includes(origin);
     const cors = {
       'Access-Control-Allow-Origin': allowed ? origin : 'null',
-      'Access-Control-Allow-Methods': 'POST, OPTIONS',
+      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
       'Access-Control-Allow-Headers': 'Content-Type',
       'Vary': 'Origin'
     };
     if (req.method === 'OPTIONS') return new Response(null, { status: allowed ? 204 : 403, headers: cors });
-    if (req.method === 'GET') return new Response('BolRegister + WAITLESS AI + flights proxy is running. Key configured: ' + (env.GEMINI_API_KEY ? 'yes' : 'NO'), { headers: cors });
+    if (req.method === 'GET' && new URL(req.url).pathname === '/radar') return allowed ? radar(cors, ctx) : json({ error: 'origin not allowed' }, 403, cors);
+    if (req.method === 'GET') return new Response('BolRegister + WAITLESS AI + flights + radar proxy is running. Key configured: ' + (env.GEMINI_API_KEY ? 'yes' : 'NO'), { headers: cors });
     if (req.method !== 'POST') return json({ error: 'POST only' }, 405, cors);
     if (!allowed) return json({ error: 'origin not allowed' }, 403, cors);
     if (!env.GEMINI_API_KEY) return json({ error: 'server key not configured' }, 500, cors);

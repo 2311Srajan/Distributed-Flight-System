@@ -67,4 +67,4 @@ deploy.sh          build, start and health-check the stack
 ```
 
 ## AI proxy setup (owner only)
-The copilot uses the Cloudflare Worker in `proxy/worker.js`, which adds a `flights` mode to the existing BolRegister / Waitless AI proxy. Paste the file into the existing worker in the Cloudflare dashboard and deploy; the `GEMINI_API_KEY` secret stays as it is. Until then the web app detects that the proxy has no `flights` mode and uses Chrome's on-device AI, a visitor's own key, or the offline parser.
+The copilot and the live radar use the Cloudflare Worker in `proxy/worker.js`. It adds a `flights` AI mode and a `GET /radar` route (OpenSky blocks direct browser requests from other sites, so the worker relays it and caches it for 20 s) to the existing BolRegister / Waitless AI proxy. Paste the file into the existing worker in the Cloudflare dashboard and deploy; the `GEMINI_API_KEY` secret stays as it is. Until then the radar shows clearly labelled simulated traffic, and the copilot uses Chrome's on-device AI, a visitor's own key, or the offline parser.
