@@ -1,10 +1,11 @@
 {
   "name": "tracking-service",
   "version": "1.0.0",
-  "description": "",
+  "description": "Flight tracking service: current status plus an append-only MongoDB event log",
   "main": "src/server.js",
   "scripts": {
-    "start": "node src/server.js"
+    "start": "node src/server.js",
+    "test": "node --test test/events.test.js"
   },
   "dependencies": {
     "dotenv": "^16.0.0",
@@ -12,5 +13,9 @@
     "express-graphql": "^0.12.0",
     "graphql": "^16.0.0",
     "mongoose": "^7.0.0"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^10.1.4",
+    "supertest": "^7.0.0"
   }
 }

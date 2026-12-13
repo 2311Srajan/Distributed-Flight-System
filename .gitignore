@@ -3,3 +3,4 @@ boot-error.txt
 hs_err_pid*
 build/
 .gradle/
+node_modules/

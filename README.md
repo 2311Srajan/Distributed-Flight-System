@@ -32,7 +32,16 @@ Every booking first inserts a row into `seat_holds`, which has a **database-leve
 `BookingServiceTest` checks this, including **50 threads booking the same seat at once → exactly 1 booking**. The tests run in GitHub Actions on every push.
 
 ### Tracking service (Node.js, Express, GraphQL, MongoDB)
-`tracking-service/` exposes flight tracking data over GraphQL at `/graphql`.
+`tracking-service/` keeps each flight's current status and an **append-only event log in MongoDB**:
+every status change (e.g. `SCHEDULED → DEPARTED → LANDED`) is written as its own `FlightEvent` document with `fromStatus`, `toStatus`, location, altitude and time. The model blocks updates and deletes, so the log is a complete audit trail, and a compound index on `(flightNumber, at)` serves latest-first history reads.
+
+| Method | Endpoint | Result |
+| :--- | :--- | :--- |
+| `POST` | `/api/flights/{flightNumber}/status` `{"status":"DEPARTED","currentLocation":"IDR","altitude":3000}` | `201` current status · `400` missing fields |
+| `GET` | `/api/flights/{flightNumber}/events?limit=50` | event history, latest first |
+| `POST` | `/graphql` | `getTracking`, `getAllTracking`, `flightHistory(flightNumber, limit)`, `updateFlightStatus` |
+
+`npm test` in `tracking-service/` runs the API against an in-memory MongoDB (ordering, per-flight isolation, validation, append-only guard, index); it also runs in GitHub Actions.
 
 ### Run locally
 Prerequisites: JDK 17, Docker.
@@ -45,7 +54,7 @@ Then open the live demo, ⚙️ Settings → Booking API URL → `http://localho
 
 To run the web app locally: `cd docs && python3 -m http.server 5500`, then open http://localhost:5500.
 
-Redis and MongoDB are provisioned in Docker Compose; the booking service itself uses PostgreSQL only.
+The booking service uses PostgreSQL; the tracking service uses MongoDB. Redis is provisioned in Docker Compose but not used yet.
 
 ## Load testing
 ```bash

@@ -1,5 +1,6 @@
-const { GraphQLObjectType, GraphQLSchema, GraphQLString, GraphQLFloat, GraphQLList, GraphQLNonNull } = require('graphql');
+const { GraphQLObjectType, GraphQLSchema, GraphQLString, GraphQLFloat, GraphQLInt, GraphQLList, GraphQLNonNull } = require('graphql');
 const Tracking = require('../models/Tracking');
+const { updateFlightStatus, flightHistory } = require('../services/trackingService');
 
 const TrackingType = new GraphQLObjectType({
   name: 'Tracking',
@@ -13,21 +14,35 @@ const TrackingType = new GraphQLObjectType({
   })
 });
 
+const FlightEventType = new GraphQLObjectType({
+  name: 'FlightEvent',
+  fields: () => ({
+    id: { type: GraphQLString, resolve: (e) => String(e._id) },
+    flightNumber: { type: GraphQLString },
+    fromStatus: { type: GraphQLString },
+    toStatus: { type: GraphQLString },
+    location: { type: GraphQLString },
+    altitude: { type: GraphQLFloat },
+    at: { type: GraphQLString, resolve: (e) => new Date(e.at).toISOString() }
+  })
+});
+
 const RootQuery = new GraphQLObjectType({
   name: 'RootQueryType',
   fields: {
     getTracking: {
       type: TrackingType,
       args: { flightNumber: { type: GraphQLString } },
-      resolve(parent, args) {
-        return Tracking.findOne({ flightNumber: args.flightNumber });
-      }
+      resolve: (parent, args) => Tracking.findOne({ flightNumber: args.flightNumber.trim().toUpperCase() })
     },
     getAllTracking: {
       type: new GraphQLList(TrackingType),
-      resolve() {
-        return Tracking.find({});
-      }
+      resolve: () => Tracking.find({})
+    },
+    flightHistory: {
+      type: new GraphQLList(FlightEventType),
+      args: { flightNumber: { type: new GraphQLNonNull(GraphQLString) }, limit: { type: GraphQLInt } },
+      resolve: (parent, args) => flightHistory(args.flightNumber, args.limit)
     }
   }
 });
@@ -43,29 +58,9 @@ const Mutation = new GraphQLObjectType({
         currentLocation: { type: new GraphQLNonNull(GraphQLString) },
         altitude: { type: GraphQLFloat }
       },
-      async resolve(parent, args) {
-        let tracking = await Tracking.findOne({ flightNumber: args.flightNumber });
-        if (tracking) {
-          tracking.status = args.status;
-          tracking.currentLocation = args.currentLocation;
-          if (args.altitude) tracking.altitude = args.altitude;
-          tracking.updatedAt = Date.now();
-          return tracking.save();
-        } else {
-          tracking = new Tracking({
-            flightNumber: args.flightNumber,
-            status: args.status,
-            currentLocation: args.currentLocation,
-            altitude: args.altitude || 0
-          });
-          return tracking.save();
-        }
-      }
+      resolve: (parent, args) => updateFlightStatus(args)
     }
   }
 });
 
-module.exports = new GraphQLSchema({
-  query: RootQuery,
-  mutation: Mutation
-});
+module.exports = new GraphQLSchema({ query: RootQuery, mutation: Mutation });
