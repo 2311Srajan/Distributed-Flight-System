@@ -75,5 +75,11 @@ load-test-booking.js  k6 load test
 deploy.sh          build, start and health-check the stack
 ```
 
+## My role
+I used Claude Code to build faster. I decided what to build and tested it.
+
+- **Mine:** the project idea and the first version (September and October 2026): the Kotlin booking service, the Node.js tracking service, Docker Compose, the GitHub Actions setup and the first load test scripts.
+- **Built with Claude Code:** the database seat lock and its 50-thread test, the Aasmaan web app with live radar and AI copilot, and the MongoDB event log.
+
 ## AI proxy setup (owner only)
 The copilot and the live radar use the Cloudflare Worker in `proxy/worker.js`. It adds a `flights` AI mode and a `GET /radar` route (OpenSky blocks direct browser requests from other sites, so the worker relays it and caches it for 20 s) to the existing BolRegister / Waitless AI proxy. Paste the file into the existing worker in the Cloudflare dashboard and deploy; the `GEMINI_API_KEY` secret stays as it is. Until then the radar shows clearly labelled simulated traffic, and the copilot uses Chrome's on-device AI, a visitor's own key, or the offline parser.
