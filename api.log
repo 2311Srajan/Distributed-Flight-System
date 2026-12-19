@@ -1,0 +1,156 @@
+c.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-19T17:05:53.774Z ERROR 3241 --- [io-8080-exec-72] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "uq_seat_hold_flight_seat"
+  Detail: Key (flight_number, seat_number)=(GR9999, 12A) already exists.
+2026-12-19T17:05:53.799Z  WARN 3241 --- [io-8080-exec-27] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-19T17:05:53.799Z ERROR 3241 --- [io-8080-exec-27] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "uq_seat_hold_flight_seat"
+  Detail: Key (flight_number, seat_number)=(GR9999, 12A) already exists.
+2026-12-19T17:05:53.829Z  WARN 3241 --- [io-8080-exec-92] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-19T17:05:53.829Z ERROR 3241 --- [io-8080-exec-92] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "uq_seat_hold_flight_seat"
+  Detail: Key (flight_number, seat_number)=(GR9999, 12A) already exists.
+2026-12-19T17:06:24.298Z  WARN 3241 --- [o-8080-exec-150] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-19T17:06:24.299Z ERROR 3241 --- [o-8080-exec-150] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "uq_seat_hold_flight_seat"
+  Detail: Key (flight_number, seat_number)=(QB9999, 12A) already exists.
+2026-12-19T17:06:24.299Z  WARN 3241 --- [o-8080-exec-165] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-19T17:06:24.299Z ERROR 3241 --- [o-8080-exec-165] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "uq_seat_hold_flight_seat"
+  Detail: Key (flight_number, seat_number)=(QB9999, 12A) already exists.
+2026-12-19T17:06:24.308Z  WARN 3241 --- [o-8080-exec-165] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-19T17:06:24.310Z ERROR 3241 --- [o-8080-exec-165] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "uq_seat_hold_flight_seat"
+  Detail: Key (flight_number, seat_number)=(QB9999, 12A) already exists.
+2026-12-19T17:06:24.314Z  WARN 3241 --- [o-8080-exec-165] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-19T17:06:24.315Z ERROR 3241 --- [o-8080-exec-165] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "uq_seat_hold_flight_seat"
+  Detail: Key (flight_number, seat_number)=(QB9999, 12A) already exists.
+2026-12-19T17:06:24.324Z  WARN 3241 --- [o-8080-exec-146] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-19T17:06:24.325Z ERROR 3241 --- [o-8080-exec-146] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "uq_seat_hold_flight_seat"
+  Detail: Key (flight_number, seat_number)=(QB9999, 12A) already exists.
+2026-12-19T17:06:24.332Z  WARN 3241 --- [o-8080-exec-146] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-19T17:06:24.333Z ERROR 3241 --- [o-8080-exec-146] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "uq_seat_hold_flight_seat"
+  Detail: Key (flight_number, seat_number)=(QB9999, 12A) already exists.
+2026-12-19T17:06:24.353Z  WARN 3241 --- [io-8080-exec-35] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-19T17:06:24.353Z ERROR 3241 --- [io-8080-exec-35] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "uq_seat_hold_flight_seat"
+  Detail: Key (flight_number, seat_number)=(QB9999, 12A) already exists.
+2026-12-19T17:06:24.362Z  WARN 3241 --- [io-8080-exec-69] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-19T17:06:24.362Z ERROR 3241 --- [io-8080-exec-69] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "uq_seat_hold_flight_seat"
+  Detail: Key (flight_number, seat_number)=(QB9999, 12A) already exists.
+2026-12-19T17:06:24.366Z  WARN 3241 --- [io-8080-exec-66] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-19T17:06:24.368Z  WARN 3241 --- [io-8080-exec-32] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-19T17:06:24.367Z ERROR 3241 --- [io-8080-exec-66] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "uq_seat_hold_flight_seat"
+  Detail: Key (flight_number, seat_number)=(QB9999, 12A) already exists.
+2026-12-19T17:06:24.369Z ERROR 3241 --- [io-8080-exec-32] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "uq_seat_hold_flight_seat"
+  Detail: Key (flight_number, seat_number)=(QB9999, 12A) already exists.
+2026-12-19T17:06:24.369Z  WARN 3241 --- [o-8080-exec-117] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-19T17:06:24.370Z ERROR 3241 --- [o-8080-exec-117] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "uq_seat_hold_flight_seat"
+  Detail: Key (flight_number, seat_number)=(QB9999, 12A) already exists.
+2026-12-19T17:06:24.385Z  WARN 3241 --- [io-8080-exec-52] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-19T17:06:24.386Z ERROR 3241 --- [io-8080-exec-52] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "uq_seat_hold_flight_seat"
+  Detail: Key (flight_number, seat_number)=(QB9999, 12A) already exists.
+2026-12-19T17:06:24.387Z  WARN 3241 --- [o-8080-exec-139] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-19T17:06:24.388Z ERROR 3241 --- [o-8080-exec-139] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "uq_seat_hold_flight_seat"
+  Detail: Key (flight_number, seat_number)=(QB9999, 12A) already exists.
+2026-12-19T17:06:24.393Z  WARN 3241 --- [io-8080-exec-18] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-19T17:06:24.393Z ERROR 3241 --- [io-8080-exec-18] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "uq_seat_hold_flight_seat"
+  Detail: Key (flight_number, seat_number)=(QB9999, 12A) already exists.
+2026-12-19T17:06:24.394Z  WARN 3241 --- [o-8080-exec-124] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-19T17:06:24.394Z ERROR 3241 --- [o-8080-exec-124] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "uq_seat_hold_flight_seat"
+  Detail: Key (flight_number, seat_number)=(QB9999, 12A) already exists.
+2026-12-19T17:06:24.394Z  WARN 3241 --- [nio-8080-exec-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-19T17:06:24.398Z ERROR 3241 --- [nio-8080-exec-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "uq_seat_hold_flight_seat"
+  Detail: Key (flight_number, seat_number)=(QB9999, 12A) already exists.
+2026-12-19T17:06:24.399Z  WARN 3241 --- [o-8080-exec-116] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-19T17:06:24.402Z ERROR 3241 --- [o-8080-exec-116] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "uq_seat_hold_flight_seat"
+  Detail: Key (flight_number, seat_number)=(QB9999, 12A) already exists.
+2026-12-19T17:06:24.399Z  WARN 3241 --- [o-8080-exec-155] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-19T17:06:24.402Z ERROR 3241 --- [o-8080-exec-155] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "uq_seat_hold_flight_seat"
+  Detail: Key (flight_number, seat_number)=(QB9999, 12A) already exists.
+2026-12-19T17:06:24.400Z  WARN 3241 --- [io-8080-exec-46] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-19T17:06:24.404Z ERROR 3241 --- [io-8080-exec-46] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "uq_seat_hold_flight_seat"
+  Detail: Key (flight_number, seat_number)=(QB9999, 12A) already exists.
+2026-12-19T17:06:24.400Z  WARN 3241 --- [o-8080-exec-183] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-19T17:06:24.408Z ERROR 3241 --- [o-8080-exec-183] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "uq_seat_hold_flight_seat"
+  Detail: Key (flight_number, seat_number)=(QB9999, 12A) already exists.
+2026-12-19T17:06:24.400Z  WARN 3241 --- [io-8080-exec-92] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-19T17:06:24.409Z ERROR 3241 --- [io-8080-exec-92] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "uq_seat_hold_flight_seat"
+  Detail: Key (flight_number, seat_number)=(QB9999, 12A) already exists.
+2026-12-19T17:06:24.401Z  WARN 3241 --- [io-8080-exec-20] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-19T17:06:24.411Z ERROR 3241 --- [io-8080-exec-20] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "uq_seat_hold_flight_seat"
+  Detail: Key (flight_number, seat_number)=(QB9999, 12A) already exists.
+2026-12-19T17:06:24.418Z  WARN 3241 --- [io-8080-exec-59] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-19T17:06:24.418Z ERROR 3241 --- [io-8080-exec-59] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "uq_seat_hold_flight_seat"
+  Detail: Key (flight_number, seat_number)=(QB9999, 12A) already exists.
+2026-12-19T17:06:24.421Z  WARN 3241 --- [io-8080-exec-44] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-19T17:06:24.421Z ERROR 3241 --- [io-8080-exec-44] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "uq_seat_hold_flight_seat"
+  Detail: Key (flight_number, seat_number)=(QB9999, 12A) already exists.
+2026-12-19T17:06:24.420Z  WARN 3241 --- [o-8080-exec-195] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-19T17:06:24.422Z ERROR 3241 --- [o-8080-exec-195] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "uq_seat_hold_flight_seat"
+  Detail: Key (flight_number, seat_number)=(QB9999, 12A) already exists.
+2026-12-19T17:06:24.423Z  WARN 3241 --- [io-8080-exec-14] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-19T17:06:24.424Z ERROR 3241 --- [io-8080-exec-14] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "uq_seat_hold_flight_seat"
+  Detail: Key (flight_number, seat_number)=(QB9999, 12A) already exists.
+2026-12-19T17:06:24.424Z  WARN 3241 --- [o-8080-exec-143] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-19T17:06:24.426Z ERROR 3241 --- [o-8080-exec-143] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "uq_seat_hold_flight_seat"
+  Detail: Key (flight_number, seat_number)=(QB9999, 12A) already exists.
+2026-12-19T17:06:24.427Z  WARN 3241 --- [o-8080-exec-126] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-19T17:06:24.427Z ERROR 3241 --- [o-8080-exec-126] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "uq_seat_hold_flight_seat"
+  Detail: Key (flight_number, seat_number)=(QB9999, 12A) already exists.
+2026-12-19T17:06:24.428Z  WARN 3241 --- [o-8080-exec-109] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-19T17:06:24.428Z ERROR 3241 --- [o-8080-exec-109] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "uq_seat_hold_flight_seat"
+  Detail: Key (flight_number, seat_number)=(QB9999, 12A) already exists.
+2026-12-19T17:06:24.423Z  WARN 3241 --- [o-8080-exec-164] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-19T17:06:24.430Z ERROR 3241 --- [o-8080-exec-164] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "uq_seat_hold_flight_seat"
+  Detail: Key (flight_number, seat_number)=(QB9999, 12A) already exists.
+2026-12-19T17:06:24.433Z  WARN 3241 --- [io-8080-exec-77] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-19T17:06:24.433Z ERROR 3241 --- [io-8080-exec-77] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "uq_seat_hold_flight_seat"
+  Detail: Key (flight_number, seat_number)=(QB9999, 12A) already exists.
+2026-12-19T17:06:24.434Z  WARN 3241 --- [o-8080-exec-140] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-19T17:06:24.434Z ERROR 3241 --- [o-8080-exec-140] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "uq_seat_hold_flight_seat"
+  Detail: Key (flight_number, seat_number)=(QB9999, 12A) already exists.
+2026-12-19T17:06:24.485Z  WARN 3241 --- [o-8080-exec-159] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-19T17:06:24.487Z ERROR 3241 --- [o-8080-exec-159] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "uq_seat_hold_flight_seat"
+  Detail: Key (flight_number, seat_number)=(QB9999, 12A) already exists.
+2026-12-19T17:06:24.498Z  WARN 3241 --- [o-8080-exec-128] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-19T17:06:24.499Z ERROR 3241 --- [o-8080-exec-128] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "uq_seat_hold_flight_seat"
+  Detail: Key (flight_number, seat_number)=(QB9999, 12A) already exists.
+2026-12-19T17:06:24.514Z  WARN 3241 --- [io-8080-exec-86] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-19T17:06:24.515Z ERROR 3241 --- [io-8080-exec-86] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "uq_seat_hold_flight_seat"
+  Detail: Key (flight_number, seat_number)=(QB9999, 12A) already exists.
+2026-12-19T17:06:24.521Z  WARN 3241 --- [io-8080-exec-44] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-19T17:06:24.521Z ERROR 3241 --- [io-8080-exec-44] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "uq_seat_hold_flight_seat"
+  Detail: Key (flight_number, seat_number)=(QB9999, 12A) already exists.
+2026-12-19T17:06:24.552Z  WARN 3241 --- [o-8080-exec-171] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-19T17:06:24.553Z ERROR 3241 --- [o-8080-exec-171] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "uq_seat_hold_flight_seat"
+  Detail: Key (flight_number, seat_number)=(QB9999, 12A) already exists.
+2026-12-19T17:06:24.588Z  WARN 3241 --- [o-8080-exec-123] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-19T17:06:24.592Z ERROR 3241 --- [o-8080-exec-123] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "uq_seat_hold_flight_seat"
+  Detail: Key (flight_number, seat_number)=(QB9999, 12A) already exists.
+2026-12-19T17:06:24.606Z  WARN 3241 --- [o-8080-exec-116] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-19T17:06:24.607Z ERROR 3241 --- [o-8080-exec-116] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "uq_seat_hold_flight_seat"
+  Detail: Key (flight_number, seat_number)=(QB9999, 12A) already exists.
+2026-12-19T17:06:24.612Z  WARN 3241 --- [io-8080-exec-24] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-19T17:06:24.612Z ERROR 3241 --- [io-8080-exec-24] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "uq_seat_hold_flight_seat"
+  Detail: Key (flight_number, seat_number)=(QB9999, 12A) already exists.
+2026-12-19T17:06:24.619Z  WARN 3241 --- [o-8080-exec-126] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-19T17:06:24.619Z ERROR 3241 --- [o-8080-exec-126] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "uq_seat_hold_flight_seat"
+  Detail: Key (flight_number, seat_number)=(QB9999, 12A) already exists.
+2026-12-19T17:06:24.636Z  WARN 3241 --- [io-8080-exec-55] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-19T17:06:24.636Z ERROR 3241 --- [io-8080-exec-55] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "uq_seat_hold_flight_seat"
+  Detail: Key (flight_number, seat_number)=(QB9999, 12A) already exists.
+2026-12-19T17:06:24.641Z  WARN 3241 --- [o-8080-exec-134] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-19T17:06:24.641Z ERROR 3241 --- [o-8080-exec-134] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "uq_seat_hold_flight_seat"
+  Detail: Key (flight_number, seat_number)=(QB9999, 12A) already exists.
+2026-12-19T17:06:24.671Z  WARN 3241 --- [nio-8080-exec-8] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-19T17:06:24.673Z ERROR 3241 --- [nio-8080-exec-8] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "uq_seat_hold_flight_seat"
+  Detail: Key (flight_number, seat_number)=(QB9999, 12A) already exists.
+2026-12-19T17:06:24.680Z  WARN 3241 --- [o-8080-exec-157] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-19T17:06:24.682Z ERROR 3241 --- [o-8080-exec-157] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "uq_seat_hold_flight_seat"
+  Detail: Key (flight_number, seat_number)=(QB9999, 12A) already exists.
+2026-12-19T17:06:24.703Z  WARN 3241 --- [io-8080-exec-59] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-19T17:06:24.703Z ERROR 3241 --- [io-8080-exec-59] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "uq_seat_hold_flight_seat"
+  Detail: Key (flight_number, seat_number)=(QB9999, 12A) already exists.
+2026-12-19T17:06:24.755Z  WARN 3241 --- [io-8080-exec-61] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-19T17:06:24.755Z ERROR 3241 --- [io-8080-exec-61] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "uq_seat_hold_flight_seat"
+  Detail: Key (flight_number, seat_number)=(QB9999, 12A) already exists.
+2026-12-19T17:06:24.783Z  WARN 3241 --- [o-8080-exec-124] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-19T17:06:24.783Z ERROR 3241 --- [o-8080-exec-124] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "uq_seat_hold_flight_seat"
+  Detail: Key (flight_number, seat_number)=(QB9999, 12A) already exists.
+2026-12-19T17:06:24.875Z  WARN 3241 --- [o-8080-exec-149] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-19T17:06:24.876Z ERROR 3241 --- [o-8080-exec-149] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "uq_seat_hold_flight_seat"
+  Detail: Key (flight_number, seat_number)=(QB9999, 12A) already exists.

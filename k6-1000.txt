@@ -1,0 +1,52 @@
+
+
+  █ THRESHOLDS 
+
+    checks{scenario:throughput}
+    ✓ 'rate>0.99' rate=100.00%
+
+    contention_refused
+    ✓ 'count==49' count=49
+
+    contention_wins
+    ✓ 'count==1' count=1
+
+    http_req_duration{scenario:throughput}
+    ✓ 'p(95)>=0' p(95)=671.77ms
+
+    http_reqs{scenario:throughput}
+    ✓ 'count>0' count=700602
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 700602  2332.974115/s
+    checks_succeeded...: 100.00% 700602 out of 700602
+    checks_failed......: 0.00%   0 out of 700602
+
+    ✓ seat booked (201)
+
+    CUSTOM
+    contention_refused.............: 49     0.163168/s
+    contention_wins................: 1      0.00333/s
+
+    HTTP
+    http_req_duration..............: avg=426.09ms med=395.36ms p(95)=671.79ms p(99)=826.2ms  max=1.49s
+      { expected_response:true }...: avg=426.09ms med=395.36ms p(95)=671.79ms p(99)=826.2ms  max=1.49s
+      { scenario:throughput }......: avg=426.09ms med=395.34ms p(95)=671.77ms p(99)=826.2ms  max=1.49s
+    http_req_failed................: 0.00%  0 out of 700652
+    http_reqs......................: 700652 2333.140613/s
+      { scenario:throughput }......: 700602 2332.974115/s
+
+    EXECUTION
+    iteration_duration.............: avg=428.15ms med=397.54ms p(95)=675.99ms p(99)=834.01ms max=1.5s 
+    iterations.....................: 700652 2333.140613/s
+    vus............................: 1000   min=1000        max=1012
+    vus_max........................: 1050   min=1050        max=1050
+
+    NETWORK
+    data_received..................: 254 MB 845 kB/s
+    data_sent......................: 144 MB 481 kB/s
+
+
+
