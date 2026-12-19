@@ -63,7 +63,16 @@ k6 run -e VUS=1000 -e DURATION=5m load-test-booking.js
 ```
 Two scenarios run together: **throughput** (every request books a different seat, expects `201`) and **contention** (50 users hit the same seat; the run fails unless exactly one `201` comes back).
 
-> Earlier benchmark numbers in this README (820 req/s peak, p95 ~45 ms with 1,000 VUs) were measured before the seat lock was added, with a script that booked the same seat on every request. They are not a valid double-booking result, so they have been removed. Re-run the script above to get current numbers.
+**Results** (19 Dec 2026, [Load test workflow](.github/workflows/load-test.yml), PostgreSQL 15, SQL logging off):
+
+| Users | Duration | Bookings | Req/s | p50 | p95 | p99 | Failed |
+|---|---|---|---|---|---|---|---|
+| 50 | 30 s | 40,110 | 1,336 | 28 ms | 97 ms | 155 ms | 0 |
+| 1,000 | 5 min | 700,602 | 2,333 | 395 ms | 672 ms | 826 ms | 0 |
+
+In both runs, 50 users asking for one seat gave exactly 1 booking and 49 refusals. Afterwards the database held 740,714 seats and no seat twice.
+
+**Limits:** k6, the API and PostgreSQL shared one GitHub runner, so these numbers compare changes and are not production capacity. They replace the earlier figures (820 req/s, p95 ~45 ms), which came from a script that booked the same seat on every request.
 
 ## Repository layout
 ```
