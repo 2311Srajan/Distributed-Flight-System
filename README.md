@@ -1,5 +1,7 @@
 # ✈️ Distributed Flight System
 
+**Author:** Srajan Mishra ([GitHub](https://github.com/2311Srajan) · [LinkedIn](https://linkedin.com/in/srajanmishra23))
+
 A flight booking backend (Kotlin, Spring Boot, PostgreSQL) with a live web front end, **Aasmaan**: a real-time flight radar over India, seat booking that cannot double-book, and an AI copilot that answers in Hindi, Hinglish or English.
 
 **Live demo:** https://2311srajan.github.io/Distributed-Flight-System/
